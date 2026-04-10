@@ -9,6 +9,7 @@ let lastReadTime = null;
 export default async function handler(req, res) {
   try {
     // Get file path for logic_data.txt
+    // Using path.join with process.cwd() handles standalone vs dev automatically
     const filePath = path.join(process.cwd(), 'public', 'data', 'logic_data.txt');
     
     // Function to read and parse file with retries

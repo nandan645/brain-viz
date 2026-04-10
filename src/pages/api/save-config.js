@@ -8,10 +8,14 @@ export default async function handler(req, res) {
   }
 
   try {
-    const { filePath, content } = req.body;
+    let { filePath, content } = req.body;
     
-    if (!filePath || !content) {
-      return res.status(400).json({ message: 'File path and content are required' });
+    if (!content) {
+      return res.status(400).json({ message: 'Content is required' });
+    }
+
+    if (!filePath) {
+      filePath = path.join(process.cwd(), 'public', 'data', 'analyzer_config.json');
     }
     
     console.log('Received request to save configuration:');
@@ -19,16 +23,8 @@ export default async function handler(req, res) {
     console.log('- Content length:', content.length, 'bytes');
     console.log('- Preview:', content.substring(0, 100) + '...');
     
-    // Only allow writing to brain-viz directory for security
-    if (!filePath.includes('brain-viz')) {
-      return res.status(403).json({ 
-        message: 'Security Error: Can only write to brain-viz directory',
-        requestedPath: filePath
-      });
-    }
-    
     // Normalize the file path based on OS
-    const normalizedPath = filePath.replace(/\//g, '\\');
+    const normalizedPath = filePath.replace(/\//g, path.sep);
     console.log('Normalized path:', normalizedPath);
     
     // Ensure the directory exists

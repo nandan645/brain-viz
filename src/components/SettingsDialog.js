@@ -461,7 +461,6 @@ const SettingsDialog = ({ open, onClose, settings, onSettingsChange }) => {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          filePath: 'C:/Ashvajeet/FULL_Setup/brain-viz/public/data/analyzer_config.json',
           content: configContent
         }),
       });

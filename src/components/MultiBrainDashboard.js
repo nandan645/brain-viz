@@ -3,7 +3,7 @@
 // Function to fetch phase data
 const getPhaseData = async () => {
   try {
-    const response = await fetch('/api/phase-data');
+    const response = await fetch('/api/phaseData');
     if (!response.ok) {
       throw new Error('Failed to fetch phase data');
     }

@@ -9,18 +9,11 @@ export default async function handler(req, res) {
 
   try {
     // Get the filePath from query or use default
-    const filePath = req.query.path || 'C:/Ashvajeet/FULL_Setup/brain-viz/public/data/analyzer_config.json';
-    
-    // Only allow reading from brain-viz directory for security
-    if (!filePath.includes('brain-viz')) {
-      return res.status(403).json({ 
-        message: 'Security Error: Can only read from brain-viz directory',
-        requestedPath: filePath
-      });
-    }
+    const defaultPath = path.join(process.cwd(), 'public', 'data', 'analyzer_config.json');
+    const filePath = req.query.path || defaultPath;
     
     // Normalize the file path based on OS
-    const normalizedPath = filePath.replace(/\//g, '\\');
+    const normalizedPath = filePath.replace(/\//g, path.sep);
     console.log('Loading configuration from:', normalizedPath);
     
     // Check if file exists
