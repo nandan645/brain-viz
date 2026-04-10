@@ -1,0 +1,61 @@
+{
+  "name": "brain-viz",
+  "version": "0.1.0",
+  "author": "Abhinandan Kumar",
+  "description": "Brain Visualization Application",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "dev": "next dev --turbopack",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "electron:dev": "electron .",
+    "electron:build": "npm run build && npm run copy-standalone-assets && electron-builder",
+    "copy-standalone-assets": "xcopy /E /I /Y .next\\static .next\\standalone\\.next\\static && xcopy /E /I /Y public .next\\standalone\\public",
+    "postinstall": "electron-builder install-app-deps"
+  },
+  "dependencies": {
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.0",
+    "@mui/icons-material": "^7.1.0",
+    "@mui/material": "^7.1.0",
+    "jimp": "^1.6.0",
+    "lucide-react": "^0.513.0",
+    "next": "15.3.2",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "recharts": "^2.15.3",
+    "three": "^0.177.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "electron": "^34.0.0",
+    "electron-builder": "^25.0.0",
+    "typescript": "^5"
+  },
+  "build": {
+    "appId": "com.brain-viz.desktop",
+    "productName": "Brain Viz",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      ".next/standalone/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": ".next/standalone",
+        "to": ".next/standalone",
+        "filter": ["**/*"]
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "public/images/favicon.png"
+    }
+  }
+}
